@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeeshan Ansari — Social Media Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #F5F0E8;
+    --black: #0D0D0D;
+    --orange: #FF4D00;
+    --warm-gray: #C8BFB0;
+    --dark-gray: #1A1A1A;
+    --mid: #2E2E2E;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--black); font-family: 'DM Sans', sans-serif; overflow-x: hidden; cursor: none; }
+
+  .cursor { width: 12px; height: 12px; background: var(--orange); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.1s ease; mix-blend-mode: multiply; }
+  .cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--black); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: all 0.15s ease; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.08em; color: var(--black); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: flex-end; padding: 120px 48px 80px; position: relative; z-index: 2; }
+  .hero-tag { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 24px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(72px, 9vw, 130px); line-height: 0.92; letter-spacing: -0.01em; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  .hero-name span { color: var(--orange); }
+  .hero-title { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--mid); max-width: 380px; margin-top: 28px; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 40px; padding: 14px 28px; background: var(--black); color: var(--cream); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; transition: background 0.2s, color 0.2s; }
+  .hero-cta:hover { background: var(--orange); color: white; }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translate(4px, -4px); }
+
+  .hero-right { background: var(--black); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .hero-right-inner { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; opacity: 0; animation: fadeIn 1.2s 0.6s forwards; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 100%; }
+  .stat-box { background: var(--dark-gray); padding: 40px 32px; position: relative; overflow: hidden; transition: background 0.3s; }
+  .stat-box:hover { background: var(--orange); }
+  .stat-box:hover .stat-label { color: rgba(255,255,255,0.7); }
+  .stat-number { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--cream); line-height: 1; }
+  .stat-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-gray); margin-top: 8px; }
+
+  .hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeIn 1s 1.5s forwards; }
+  .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--black), transparent); animation: scrollPulse 2s infinite; }
+  .scroll-text { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--warm-gray); writing-mode: vertical-rl; }
+
+  section { padding: 120px 48px; }
+  .section-label { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 48px; display: flex; align-items: center; gap: 16px; }
+  .section-label::after { content: ''; flex: 1; max-width: 80px; height: 1px; background: var(--orange); }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-headline { font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px, 5vw, 72px); line-height: 1; letter-spacing: -0.01em; }
+  .about-headline em { font-style: italic; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 0.65em; letter-spacing: 0; color: var(--mid); display: block; margin-top: 8px; }
+  .about-body { font-size: 16px; font-weight: 300; line-height: 1.8; color: var(--mid); margin-bottom: 32px; }
+  .about-body strong { color: var(--black); font-weight: 600; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 6px 14px; border: 1px solid var(--black); font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; }
+  .tag:hover { background: var(--black); color: var(--cream); }
+
+  .exp-section { background: var(--black); color: var(--cream); }
+  .exp-section .section-label { color: var(--orange); }
+  .exp-section .section-label::after { background: var(--orange); }
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--mid); }
+  .timeline-item { padding-left: 48px; margin-bottom: 72px; position: relative; opacity: 0; transform: translateX(-20px); transition: all 0.6s ease; }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot { position: absolute; left: -5px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
+  .timeline-date { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+  .timeline-role { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.02em; color: var(--cream); margin-bottom: 4px; }
+  .timeline-company { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; color: var(--warm-gray); margin-bottom: 20px; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li { font-size: 15px; font-weight: 300; color: #AAA; line-height: 1.7; padding-left: 20px; position: relative; margin-bottom: 6px; }
+  .timeline-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--orange); font-size: 13px; }
+
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .work-card { aspect-ratio: 3/4; position: relative; overflow: hidden; cursor: none; }
+  .work-card-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 96px; transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+  .work-card:hover .work-card-bg { transform: scale(1.1); }
+  .work-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 40%, transparent); padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; transform: translateY(30px); transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
+  .work-card:hover .work-card-overlay { transform: translateY(0); }
+  .work-result { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--orange); line-height: 1; }
+  .work-desc { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 300; color: var(--warm-gray); line-height: 1.5; margin-bottom: 12px; }
+  .work-title { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); }
+  .work-tag { display: inline-block; padding: 4px 10px; border: 1px solid var(--orange); color: var(--orange); font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 10px; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+  .skill-block { padding: 48px 40px; border: 1px solid #DDD; transition: all 0.3s; position: relative; overflow: hidden; }
+  .skill-block::before { content: ''; position: absolute; bottom: 0; left: 0; height: 3px; width: 0; background: var(--orange); transition: width 0.4s ease; }
+  .skill-block:hover::before { width: 100%; }
+  .skill-block:hover { border-color: var(--black); }
+  .skill-icon { font-size: 32px; margin-bottom: 20px; }
+  .skill-name { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.02em; margin-bottom: 12px; }
+  .skill-tools { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; color: var(--mid); line-height: 1.7; }
+
+  .contact-section { background: var(--orange); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .contact-headline { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 6vw, 96px); line-height: 0.9; color: var(--black); }
+  .contact-sub { font-size: 16px; font-weight: 300; color: rgba(0,0,0,0.7); line-height: 1.7; margin-top: 20px; }
+  .contact-items { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item { display: flex; align-items: center; gap: 20px; padding: 24px; background: rgba(0,0,0,0.08); transition: background 0.2s; }
+  .contact-item:hover { background: rgba(0,0,0,0.15); }
+  .contact-item-icon { width: 44px; height: 44px; background: var(--black); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .contact-item-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(0,0,0,0.5); margin-bottom: 4px; }
+  .contact-item-value { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; color: var(--black); }
+
+  .marquee-wrap { background: var(--orange); overflow: hidden; padding: 18px 0; white-space: nowrap; }
+  .marquee-track { display: inline-flex; animation: marquee 18s linear infinite; }
+  .marquee-item { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.08em; color: var(--black); padding: 0 24px; }
+  .marquee-sep { color: var(--cream); padding: 0 8px; font-size: 18px; }
+
+  footer { background: var(--black); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--cream); letter-spacing: 0.05em; }
+  .footer-copy { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--warm-gray); text-transform: uppercase; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .hero-left { padding: 100px 24px 60px; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">ZA</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <p class="hero-tag">Social Media Strategist · Mumbai, IN</p>
+    <h1 class="hero-name">Zee<span>shan</span><br>Ansari</h1>
+    <p class="hero-title">Turning data into scroll-stopping content and measurable growth. I build social strategies that don't just get impressions — they get results.</p>
+    <a href="#contact" class="hero-cta">
+      Let's work together
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-number">30%</div><div class="stat-label">ROAS Improvement</div></div>
+        <div class="stat-box"><div class="stat-number">45%</div><div class="stat-label">User Acquisition Growth</div></div>
+        <div class="stat-box"><div class="stat-number">25%</div><div class="stat-label">Engagement Lift via A/B</div></div>
+        <div class="stat-box"><div class="stat-number">45h</div><div class="stat-label">Monthly Time Saved</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Social Media Strategy</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Content Planning</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Paid Advertising</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">A/B Testing</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Analytics & Reporting</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Brand Building</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">E-Commerce</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">CRM & Retention</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Social Media Strategy</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Content Planning</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Paid Advertising</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">A/B Testing</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Analytics & Reporting</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Brand Building</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">E-Commerce</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">CRM & Retention</span><span class="marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="about-headline">Data-led.<br>Story-driven.<em>Results obsessed.</em></h2>
+    </div>
+    <div>
+      <p class="about-body">I'm a <strong>marketing professional and BMS student</strong> at the University of Mumbai with hands-on experience across e-commerce, digital advertising, and social strategy. I've managed real budgets, run live campaigns, and delivered measurable outcomes — not just impressions.</p>
+      <p class="about-body">What sets me apart is the ability to <strong>speak both data and creativity</strong> — I can read a Meta Ads dashboard and then write copy that converts. I've worked with Ansell's EMAP team on digital shelf analytics, freelanced for multiple brands, and currently lead international service projects with Rotaract.</p>
+      <div class="tag-list">
+        <span class="tag">Meta Business Suite</span>
+        <span class="tag">Metricool</span>
+        <span class="tag">Canva</span>
+        <span class="tag">MS Office</span>
+        <span class="tag">A/B Testing</span>
+        <span class="tag">Market Research</span>
+        <span class="tag">Client Relations</span>
+        <span class="tag">Data Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Work -->
+<section id="work" style="background: var(--black); padding-top: 80px; padding-bottom: 80px;">
+  <div class="section-label" style="color: var(--orange);">Selected results</div>
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #1a1a1a, #2a1500);">📈</div>
+      <div class="work-card-overlay">
+        <div class="work-desc">Managed quarterly ad budgets and optimized targeting strategy</div>
+        <div class="work-result">+30%</div>
+        <div class="work-title">ROAS Improvement</div>
+        <span class="work-tag">Paid Advertising</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #0d0d0d, #001a10);">🧪</div>
+      <div class="work-card-overlay">
+        <div class="work-desc">Ran systematic A/B tests on ad creatives across platforms</div>
+        <div class="work-result">+25%</div>
+        <div class="work-title">Engagement Rate Increase</div>
+        <span class="work-tag">A/B Testing</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #1a0000, #0d0d0d);">🚀</div>
+      <div class="work-card-overlay">
+        <div class="work-desc">Scaled outreach and content campaigns for new audience segments</div>
+        <div class="work-result">+45%</div>
+        <div class="work-title">User Acquisition Growth</div>
+        <span class="work-tag">Growth Strategy</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #001010, #1a1a1a);">⚡</div>
+      <div class="work-card-overlay">
+        <div class="work-desc">Built a new client communication workflow for the account team</div>
+        <div class="work-result">45hrs</div>
+        <div class="work-title">Saved Per Month</div>
+        <span class="work-tag">Process Optimization</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #1a0d00, #0d0d0d);">🛍️</div>
+      <div class="work-card-overlay">
+        <div class="work-desc">Product listing optimization and digital shelf analytics at Ansell EMAP</div>
+        <div class="work-result">E-COM</div>
+        <div class="work-title">Digital Shelf Strategy</div>
+        <span class="work-tag">E-Commerce · Ansell</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #0d0010, #1a1a1a);">🌍</div>
+      <div class="work-card-overlay">
+        <div class="work-desc">Led international volunteer programs across Rotaract clubs globally</div>
+        <div class="work-result">DIR.</div>
+        <div class="work-title">International Service</div>
+        <span class="work-tag">Leadership · Rotaract</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="exp-section">
+  <div class="section-label">Experience</div>
+  <div class="timeline">
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Nov 2025 – Present</div>
+      <div class="timeline-role">E-Commerce Intern (EMAP)</div>
+      <div class="timeline-company">Ansell</div>
+      <ul class="timeline-bullets">
+        <li>Supporting EMAP team with e-commerce operations and digital shelf analytics</li>
+        <li>Assisting in product listing optimization, content management, and competitor price monitoring</li>
+        <li>Collaborating with cross-functional teams to track sales performance</li>
+      </ul>
+    </div>
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jun 2024 – Feb 2025</div>
+      <div class="timeline-role">Customer Relationship Executive</div>
+      <div class="timeline-company">One Point One Solutions</div>
+      <ul class="timeline-bullets">
+        <li>Utilized CRM systems to manage and track customer tickets efficiently</li>
+        <li>Troubleshot issues and escalated complex problems to appropriate teams</li>
+        <li>Collaborated cross-functionally to enhance overall customer experience ratings</li>
+      </ul>
+    </div>
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Ongoing</div>
+      <div class="timeline-role">Freelance Digital Marketing</div>
+      <div class="timeline-company">Independent / Small Business Clients</div>
+      <ul class="timeline-bullets">
+        <li>Managed quarterly advertising budgets, achieving 30% improvement in ROAS</li>
+        <li>Conducted A/B testing for ad creatives leading to 25% increase in engagement</li>
+        <li>Implemented communication workflows saving 45 hours per month</li>
+        <li>Optimized product listings and outreach for commission-based sales</li>
+      </ul>
+    </div>
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2025 – Present</div>
+      <div class="timeline-role">Director of International Service</div>
+      <div class="timeline-company">Rotaract Club</div>
+      <ul class="timeline-bullets">
+        <li>Leading international service projects and global club partnerships</li>
+        <li>Organizing cross-cultural volunteer programs promoting sustainable development</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-label">What I bring</div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Paid Social & Ads</div>
+      <div class="skill-tools">Meta Business Suite · Budget management · Audience targeting · ROAS optimization · Campaign reporting</div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Content Strategy</div>
+      <div class="skill-tools">Canva · Content calendars · Brand voice · Copywriting · Visual storytelling · Creative direction</div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">Analytics & Testing</div>
+      <div class="skill-tools">A/B testing · Performance tracking · Metricool · Data interpretation · Engagement analysis</div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🛒</div>
+      <div class="skill-name">E-Commerce & CRM</div>
+      <div class="skill-tools">Product listing optimization · Digital shelf strategy · CRM systems · Customer journey mapping</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-headline">Let's<br>Build<br>Together.</h2>
+      <p class="contact-sub">Open to full-time roles, freelance projects, and brand collaborations. Based in Mumbai — available globally.</p>
+    </div>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">✉</div>
+        <div><div class="contact-item-label">Email</div><div class="contact-item-value">046zeeshan@gmail.com</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div><div class="contact-item-label">Phone / WhatsApp</div><div class="contact-item-value">+91 97688 10242</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div><div class="contact-item-label">Location</div><div class="contact-item-value">Mumbai, Maharashtra, India</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🎓</div>
+        <div><div class="contact-item-label">Education</div><div class="contact-item-value">BMS, University of Mumbai (2026)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Zeeshan Ansari</div>
+  <div class="footer-copy">Social Media Strategist · Mumbai · 2025</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .work-card, .skill-block, .stat-box').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1.5)';
+      ring.style.borderColor = 'var(--orange)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1)';
+      ring.style.borderColor = 'var(--black)';
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
